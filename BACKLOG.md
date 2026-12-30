@@ -15,3 +15,7 @@ Possible future work. Priorities and scope are open.
 ## User experience
 
 - [ ] Stream responses so users can read the output as it arrives.
+
+## Security
+
+- [ ] Keep passwords, API keys, and tokens out of agent tools, model context, and logs. Restrict file and shell access to credential files such as `.env`, pass only approved environment variables to subprocesses, and redact secrets in tool output and errors before logging or sending them to the model. Test these paths with fake credentials.

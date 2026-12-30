@@ -22,6 +22,6 @@ Use uv for Python and dependency management. Run `uv sync --locked` to reproduce
 
 At the start of a session, check the repository files and Git status alongside the user's latest request. After each milestone, briefly update this section with verified results and the next step. Keep plans distinct from completed work.
 
-- **Current state** — The Python 3.12 uv environment and the HTTP example passed a mocked request test. No live model call yet.
-- **Next step** — Configure the OpenAI Chat Completions model and key locally, then run the first live request. Inspect the request, response body, and stop reason. Load credentials from environment variables and keep them out of source code, logs, and Git.
+- **Current state** — The Python 3.12 uv environment and the HTTP example passed a mocked request test. The user ran a live Chat Completions request. The response is saved in `examples/chat_completion_response.json`.
+- **Next step** — Use the saved response to practice extracting the assistant message and finish reason offline. Load credentials from environment variables and keep them out of source code, logs, and Git.
 - **Later** — Add multi-turn history, tool calling, and the agent loop incrementally. Evaluate LiteLLM when multiple providers are needed. Defer a provider abstraction until then.
