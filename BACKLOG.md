@@ -31,3 +31,8 @@ Possible future work. Priorities and scope are open.
 - [ ] Decide when to ask for command approval and how to isolate the shell from private files and credentials.
 - [ ] Handle timeouts, interactive commands, nonzero exit codes, and oversized output. Evaluate a 30-second timeout and a 10,000-character output limit.
 - [ ] Detect repeated calls and test a 10-step loop limit. Report why the agent stopped.
+
+## Observability
+
+- [ ] Add an opt-in trace that distinguishes a requested tool call from a local execution and a result sent back to the model. Link these events by call ID and record the tool name, status, and duration. Verify that rejected commands never appear as executed.
+- [ ] Show the request number, finish reason, latency, and token usage for each model call, plus totals per task. Omit credentials, raw arguments, prompts, and tool output from traces by default.
