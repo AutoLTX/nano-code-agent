@@ -7,6 +7,12 @@ Possible future work. Priorities and scope are open.
 - [ ] Add DeepSeek support. Check tool calls and message history in thinking mode.
 - [ ] Support the OpenAI Responses API alongside Chat Completions.
 
+## Tool system
+
+- [ ] Generate tool schemas from function signatures, type hints, and docstrings to avoid maintaining parameter definitions twice.
+- [ ] Evaluate Pydantic for validating model-generated arguments before invoking a tool.
+- [ ] Explore decorator-based registration to keep tool names, schemas, and handlers in sync.
+
 ## Architecture
 
 - [ ] Separate model calls from the agent loop when provider differences start affecting the loop.
@@ -19,3 +25,9 @@ Possible future work. Priorities and scope are open.
 ## Security
 
 - [ ] Keep passwords, API keys, and tokens out of agent tools, model context, and logs. Restrict file and shell access to credential files such as `.env`, pass only approved environment variables to subprocesses, and redact secrets in tool output and errors before logging or sending them to the model. Test these paths with fake credentials.
+
+## Bash execution and loop limits
+
+- [ ] Decide when to ask for command approval and how to isolate the shell from private files and credentials.
+- [ ] Handle timeouts, interactive commands, nonzero exit codes, and oversized output. Evaluate a 30-second timeout and a 10,000-character output limit.
+- [ ] Detect repeated calls and test a 10-step loop limit. Report why the agent stopped.

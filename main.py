@@ -1,29 +1,48 @@
 import json
-import os
 
-import httpx
-from dotenv import load_dotenv
+from llm import llm_call
+from tools import TOOL_HANDLERS, TOOLS
 
-load_dotenv()
 
-base_url = os.getenv("LLM_BASE_URL", "").rstrip("/")
-model = os.getenv("LLM_MODEL")
-api_key = os.getenv("LLM_API_KEY")
-if not (base_url and model and api_key):
-    raise SystemExit("Set LLM_BASE_URL, LLM_MODEL and LLM_API_KEY in .env before running.")
+def execute_tool(call: dict) -> str:
+    if call["type"] != "function":
+        return "Error: unsupported tool type."
 
-body = {
-    "model": model,
-    "messages": [{"role": "user", "content": "Reply with just Hello."}],
-}
-print("Request body:", json.dumps(body, indent=2))
+    function = call["function"]
+    handler = TOOL_HANDLERS.get(function["name"])
+    if handler is None:
+        return "Error: unknown tool."
 
-response = httpx.post(
-    f"{base_url}/chat/completions",
-    headers={"Authorization": f"Bearer {api_key}"},
-    json=body,
-    timeout=60,
-)
-print("HTTP status:", response.status_code)
-response.raise_for_status()
-print("Response body:", json.dumps(response.json(), indent=2, ensure_ascii=False))
+    try:
+        arguments = json.loads(function["arguments"])
+        return handler(**arguments)
+    except (json.JSONDecodeError, TypeError):
+        return "Error: invalid tool arguments."
+
+
+def agent_loop(task: str) -> str:
+    messages = [{"role": "user", "content": task}]
+
+    while True:
+        choice = llm_call(messages, TOOLS)["choices"][0]
+        message = choice["message"]
+        if choice["finish_reason"] not in ("stop", "tool_calls"):
+            return f"Generation interrupted: {choice['finish_reason']}"
+        if not message.get("tool_calls"):
+            return message.get("refusal") or message.get("content") or "(no response)"
+
+        messages.append(message)
+        for call in message["tool_calls"]:
+            result = execute_tool(call)
+            print(f"Tool result ({call['id']}): {result}")
+            messages.append({
+                "role": "tool",
+                "tool_call_id": call["id"],
+                "content": result,
+            })
+
+
+if __name__ == "__main__":
+    task = input("You > ").strip()
+    if task:
+        print("Assistant >", agent_loop(task))
