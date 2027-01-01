@@ -1,29 +1,18 @@
 # nano-code-agent
 
-We learn software engineering by building a coding agent from scratch that we will use ourselves.
+## Required practices
 
-## Language
+- Discuss in Chinese. Write code, comments, documentation, and commits in English unless the user requests otherwise.
+- Let the user lead design decisions. Explain trade-offs before major changes. When asked for an explanation, answer before editing.
+- Build one runnable step at a time. Explain the data flow, test the result, and introduce abstractions only for concrete needs. Use `learn-claude-code` as a syllabus and write independent implementations.
+- Use uv for Python and dependencies (`uv sync --locked`, `uv add`, `uv remove`). Keep `.env` and `.venv/` out of Git.
+- Never inspect `.env`, dump environment variables, or expose credentials. Mock configuration and HTTP in tests. Leave live API runs to the user.
+- At session start, check Git status and read the relevant source. Treat the snapshot and backlog as revisable context. Revisit design choices as needs change.
+- After code changes or edits to either file, review both `AGENTS.md` and [BACKLOG.md](BACKLOG.md). Update only affected entries. Remove completed or outdated tasks and refresh any related snapshot items.
+- Keep the snapshot to three bullets at most. Replace stale details instead of appending history. Keep history in Git and study notes in `AgenticLearningMaterials`.
 
-Communicate with the user in Chinese, keeping English technical terms where useful. Use English for code, comments, docstrings, project documentation, and commit messages. Prefer English for system prompts. Follow the user's explicit preferences for the current task.
+## Session snapshot
 
-## How we work
-
-- The user leads the design. For a new architectural decision, explain the problem, invite the user's ideas, and discuss trade-offs together. Proceed with settled decisions and routine details without repeatedly asking for confirmation.
-- Build one small, runnable step at a time. Explain the inputs, outputs, and data flow, then check predictions against actual results. When the user asks how something works, answer first and leave room for hands-on practice. Avoid implementing future lessons ahead of time.
-- Use `learn-claude-code` as a syllabus. Understand the problem, design and implement our own solution, then compare it with the tutorial and test the differences. Read the source together first if the user asks. Avoid copying the tutorial's code, directory layout, or technology choices.
-- Evolve one project. Start with the simplest working implementation. Refactor when repetition, maintenance, or new requirements expose a concrete problem. Explain what each abstraction solves before introducing it.
-- Keep learning resources, general questions, and detailed study notes in the separate `AgenticLearningMaterials` repository. Track possible future work in [BACKLOG.md](BACKLOG.md).
-
-## Development environment
-
-Use uv for Python and dependency management. Run `uv sync --locked` to reproduce the environment, `uv run main.py` to start, and `uv add` or `uv remove` to change dependencies. Keep `pyproject.toml`, `uv.lock`, and `.python-version` in Git. Keep `.venv/` and `.env` local.
-
-## Session handoff
-
-At the start of a session, check the repository files and Git status alongside the user's latest request. After each milestone, briefly update this section with verified results and the next step. Keep plans distinct from completed work.
-
-- **Verified** — The user ran the single-task Chat Completions loop locally and saw a directory listing followed by the assistant's answer. Offline tests also exercised the loop with mocked HTTP and real `/bin/ls`. The only registered tool, `run_bash`, accepts exactly `ls`. Visible entry names are sent to the model.
-- **Compatibility** — The user's `gpt-6.3-astra` text request succeeded, but adding function tools with the default reasoning effort returned HTTP 400 on the first request. The successful retry followed a suggested `gpt-4.1-mini` override. The exact model used for that run was not logged.
-- **Next discussion** — Review the Observability section of [BACKLOG.md](BACKLOG.md). Opt-in tracing is still pending. Start by distinguishing tool requests, actual executions, and returned results using the call ID. Keep sensitive data out of traces.
-- **Local testing** — Mock HTTP and configuration in automated tests. Leave live requests to the user. Do not inspect `.env` or dump environment variables. Keep credentials out of logs and Git.
-- **Later** — Consider multi-turn chat and review the safeguards in the backlog before expanding shell access.
+- The single-task loop works live. Its only tool currently runs `ls` and sends visible directory entries to the model.
+- Chat Completions with function tools returned HTTP 400 for `gpt-6.3-astra` at default reasoning effort.
+- Next discussion: [opt-in tracing](BACKLOG.md#observability). A tool result can also be a rejection.

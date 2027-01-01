@@ -1,11 +1,11 @@
 # Backlog
 
-Possible future work. Priorities and scope are open.
+These are options to revisit as the project evolves. Current choices and priorities may change.
 
 ## Model support
 
 - [ ] Add DeepSeek support. Check tool calls and message history in thinking mode.
-- [ ] Support the OpenAI Responses API alongside Chat Completions.
+- [ ] Evaluate the Responses API for reasoning across tool calls. We started with Chat Completions to learn explicit message management and simplify provider comparisons.
 
 ## Tool system
 
@@ -15,7 +15,7 @@ Possible future work. Priorities and scope are open.
 
 ## Architecture
 
-- [ ] Separate model calls from the agent loop when provider differences start affecting the loop.
+- [ ] Isolate provider-specific response parsing if differences start complicating the agent loop.
 - [ ] Evaluate whether LiteLLM simplifies support for multiple providers.
 
 ## User experience
