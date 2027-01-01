@@ -1,7 +1,14 @@
+import json
 import os
+from datetime import datetime
+from pathlib import Path
 
 import httpx
 from dotenv import load_dotenv
+
+
+# One CLI process represents one conversation.
+CONVERSATION_ID = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
 
 
 def llm_call(messages: list, tools: list) -> dict:
@@ -34,4 +41,26 @@ def llm_call(messages: list, tools: list) -> dict:
         raise SystemExit(f"HTTP {response.status_code} ({stage}): {details or response.reason_phrase}")
 
     response.raise_for_status()
-    return response.json()
+    data = response.json()
+    if os.getenv("CAPTURE_RESPONSES") == "1":
+        save_response(data, api_key)
+    return data
+
+
+def save_response(data: dict, api_key: str) -> None:
+    """Write successful response bodies only. Never save HTTP headers."""
+    output = Path(__file__).parent / "output" / CONVERSATION_ID
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    kind = "tool-call" if data["choices"][0]["message"].get("tool_calls") else "reply"
+    path = output / f"{stamp}-{kind}.json"
+    body = json.dumps(data, indent=2, ensure_ascii=False)
+    if json.dumps(api_key, ensure_ascii=False)[1:-1] in body:
+        print("Skipped capture: response contains the API key.")
+        return
+    try:
+        output.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with path.open("x", encoding="utf-8") as file:
+            file.write(body + "\n")
+        print(f"Saved response: output/{CONVERSATION_ID}/{path.name}")
+    except OSError as exc:
+        print(f"Could not save response: {exc}")
