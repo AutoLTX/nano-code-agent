@@ -13,6 +13,6 @@
 
 ## Session snapshot
 
-- The in-memory multi-turn CLI passed offline tests. Only `ls` is supported. Optional `CAPTURE_RESPONSES=1` saves successful response bodies under ignored `output/<conversation-id>/`. Review for sensitive content before sharing.
+- The in-memory multi-turn CLI passed offline tests. Only `ls` is supported. `CAPTURE_LLM=1` pairs successful requests and responses by number under ignored `output/<conversation-id>/`. `CAPTURE_RESPONSES=1` alone saves only responses. Review private content before sharing.
 - Chat Completions with function tools returned HTTP 400 for `gpt-6.3-astra` at default reasoning effort.
 - Use `examples/tool_call_response.json` for offline replay. It is a live response with sanitized IDs and fingerprint. Full tracing remains in the backlog.

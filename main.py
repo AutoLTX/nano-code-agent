@@ -41,7 +41,9 @@ def agent_loop(messages: list) -> str:
 
 
 if __name__ == "__main__":
-    messages = []
+    messages = [
+        {"role": "system", "content": "You are a coding agent. Use available tools when needed."}
+    ]
     while True:
         try:
             task = input("You > ").strip()
