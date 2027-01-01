@@ -13,6 +13,10 @@ These are options to revisit as the project evolves. Current choices and priorit
 - [ ] Evaluate Pydantic for validating model-generated arguments before invoking a tool.
 - [ ] Explore decorator-based registration to keep tool names, schemas, and handlers in sync.
 
+## Conversation history
+
+- [ ] Evaluate a Session abstraction and persistent storage when users need to resume conversations across runs.
+
 ## Architecture
 
 - [ ] Isolate provider-specific response parsing if differences start complicating the agent loop.
