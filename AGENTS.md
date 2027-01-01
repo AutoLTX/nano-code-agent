@@ -22,6 +22,8 @@ Use uv for Python and dependency management. Run `uv sync --locked` to reproduce
 
 At the start of a session, check the repository files and Git status alongside the user's latest request. After each milestone, briefly update this section with verified results and the next step. Keep plans distinct from completed work.
 
-- **Current state** — The original single HTTP call worked live. The single-task tool loop passed offline tests with mocked HTTP and real `/bin/ls` in a temporary directory. Only the literal command `ls` is accepted.
-- **Next step** — Review the message sequence and try a live directory listing with the user. Visible entry names go to the model. Keep credentials out of logs and Git.
-- **Later** — Consider multi-turn chat and the safeguards in `BACKLOG.md` before expanding shell access.
+- **Verified** — The user ran the single-task Chat Completions loop locally and saw a directory listing followed by the assistant's answer. Offline tests also exercised the loop with mocked HTTP and real `/bin/ls`. The only registered tool, `run_bash`, accepts exactly `ls`. Visible entry names are sent to the model.
+- **Compatibility** — The user's `gpt-6.3-astra` text request succeeded, but adding function tools with the default reasoning effort returned HTTP 400 on the first request. The successful retry followed a suggested `gpt-4.1-mini` override. The exact model used for that run was not logged.
+- **Next discussion** — Review the Observability section of [BACKLOG.md](BACKLOG.md). Opt-in tracing is still pending. Start by distinguishing tool requests, actual executions, and returned results using the call ID. Keep sensitive data out of traces.
+- **Local testing** — Mock HTTP and configuration in automated tests. Leave live requests to the user. Do not inspect `.env` or dump environment variables. Keep credentials out of logs and Git.
+- **Later** — Consider multi-turn chat and review the safeguards in the backlog before expanding shell access.
