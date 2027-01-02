@@ -2,6 +2,7 @@
 
 ## Required practices
 
+- Check commit subjects and PR titles before submitting. Use Conventional Commits in English with a concise imperative summary, e.g. `docs: add tool design notes` or `feat(tools): add file reading`. Common types include `feat`, `fix`, `docs`, `refactor`, `test`, and `chore`.
 - Discuss in Chinese. Write code, comments, documentation, and commits in English unless the user requests otherwise.
 - Let the user lead design decisions. Explain trade-offs before major changes. When asked for an explanation, answer before editing.
 - Build one runnable step at a time. Explain the data flow, test the result, and introduce abstractions only for concrete needs. Use `learn-claude-code` as a syllabus and write independent implementations.
